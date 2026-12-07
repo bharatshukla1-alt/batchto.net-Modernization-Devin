@@ -1,0 +1,121 @@
+{
+  "ir_version": "1.0",
+  "target_neutral": true,
+  "workload": "READCARD",
+  "source": "input/jcl/READCARD.jcl:1",
+  "schedule": {
+    "predecessors": [
+      "READACCT"
+    ],
+    "successors": [
+      "INTCALC"
+    ],
+    "provenance": "FRAMEWORK_DEFAULT"
+  },
+  "resources": [
+    {
+      "id": "CARDFILE",
+      "kind": "KEYED",
+      "dsn": "AWS.M2.CARDDEMO.CARDDATA.VSAM.KSDS",
+      "evidence": "input/jcl/READCARD.jcl:25-26; input/cbl/CBACT02C.cbl:29-32",
+      "access": "SEQUENTIAL_READ",
+      "record": {
+        "name": "CARD-RECORD",
+        "copybook": "input/cpy/CVACT02Y.cpy:5-11",
+        "length": 150,
+        "key": [
+          "CARD-NUM"
+        ],
+        "fields": [
+          {
+            "name": "CARD-NUM",
+            "pic": "X(16)",
+            "usage": "DISPLAY"
+          },
+          {
+            "name": "CARD-ACCT-ID",
+            "pic": "9(11)",
+            "usage": "DISPLAY"
+          },
+          {
+            "name": "CARD-CVV-CD",
+            "pic": "9(03)",
+            "usage": "DISPLAY"
+          },
+          {
+            "name": "CARD-EMBOSSED-NAME",
+            "pic": "X(50)",
+            "usage": "DISPLAY"
+          },
+          {
+            "name": "CARD-EXPIRAION-DATE",
+            "pic": "X(10)",
+            "usage": "DISPLAY"
+          },
+          {
+            "name": "CARD-ACTIVE-STATUS",
+            "pic": "X(01)",
+            "usage": "DISPLAY"
+          },
+          {
+            "name": "FILLER",
+            "pic": "X(59)",
+            "usage": "DISPLAY"
+          }
+        ]
+      }
+    },
+    {
+      "id": "SYSOUT",
+      "kind": "REPORT",
+      "evidence": "input/jcl/READCARD.jcl:27",
+      "note": "DISPLAY of every card record"
+    }
+  ],
+  "steps": [
+    {
+      "id": "STEP05",
+      "kind": "PROGRAM",
+      "program": "CBACT02C",
+      "evidence": "input/jcl/READCARD.jcl:22",
+      "pattern": "SEQUENTIAL_SCAN_REPORT",
+      "reads": [
+        "CARDFILE"
+      ],
+      "writes": [
+        "SYSOUT"
+      ],
+      "calls": [
+        "CEE3ABD"
+      ],
+      "rules": [
+        "BR-CBACT02C-001",
+        "BR-CBACT02C-002"
+      ]
+    }
+  ],
+  "exit_codes": {
+    "normal": 0,
+    "abend": "CEE3ABD code 999 (UTIL-002)"
+  },
+  "gaps": [
+    {
+      "id": "GAP-SCHED-001",
+      "severity": "HIGH",
+      "status": "WAIVED (Gate 1, 2026-12-07)",
+      "text": "No scheduler export; inter-job order is FRAMEWORK_DEFAULT"
+    },
+    {
+      "id": "GAP-EXPECTED-OUTPUTS",
+      "severity": "HIGH",
+      "status": "WAIVED (Gate 1)",
+      "text": "No legacy expected outputs under input/expected; reconciliation will be BLOCKED"
+    },
+    {
+      "id": "GAP-CBACT02C-CVV",
+      "severity": "MEDIUM",
+      "status": "OPEN",
+      "text": "SYSOUT prints CARD-CVV-CD (CBACT02C.cbl:78 DISPLAY CARD-RECORD); parity vs PCI masking needs a decision"
+    }
+  ]
+}

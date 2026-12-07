@@ -1,0 +1,207 @@
+{
+  "ir_version": "1.0",
+  "target_neutral": true,
+  "workload": "READACCT",
+  "source": "input/jcl/READACCT.jcl:1",
+  "schedule": {
+    "predecessors": [],
+    "successors": [
+      "READCARD"
+    ],
+    "provenance": "FRAMEWORK_DEFAULT"
+  },
+  "resources": [
+    {
+      "id": "ACCTFILE",
+      "kind": "KEYED",
+      "dsn": "AWS.M2.CARDDEMO.ACCTDATA.VSAM.KSDS",
+      "evidence": "input/jcl/READACCT.jcl:35-36; input/cbl/CBACT01C.cbl:29-32",
+      "access": "SEQUENTIAL_READ",
+      "record": {
+        "name": "ACCOUNT-RECORD",
+        "copybook": "input/cpy/CVACT01Y.cpy:5-17",
+        "length": 300,
+        "key": [
+          "ACCT-ID"
+        ],
+        "fields": [
+          {
+            "name": "ACCT-ID",
+            "pic": "9(11)",
+            "usage": "DISPLAY"
+          },
+          {
+            "name": "ACCT-ACTIVE-STATUS",
+            "pic": "X(01)",
+            "usage": "DISPLAY"
+          },
+          {
+            "name": "ACCT-CURR-BAL",
+            "pic": "S9(10)V99",
+            "usage": "DISPLAY"
+          },
+          {
+            "name": "ACCT-CREDIT-LIMIT",
+            "pic": "S9(10)V99",
+            "usage": "DISPLAY"
+          },
+          {
+            "name": "ACCT-CASH-CREDIT-LIMIT",
+            "pic": "S9(10)V99",
+            "usage": "DISPLAY"
+          },
+          {
+            "name": "ACCT-OPEN-DATE",
+            "pic": "X(10)",
+            "usage": "DISPLAY"
+          },
+          {
+            "name": "ACCT-EXPIRAION-DATE",
+            "pic": "X(10)",
+            "usage": "DISPLAY"
+          },
+          {
+            "name": "ACCT-REISSUE-DATE",
+            "pic": "X(10)",
+            "usage": "DISPLAY"
+          },
+          {
+            "name": "ACCT-CURR-CYC-CREDIT",
+            "pic": "S9(10)V99",
+            "usage": "DISPLAY"
+          },
+          {
+            "name": "ACCT-CURR-CYC-DEBIT",
+            "pic": "S9(10)V99",
+            "usage": "DISPLAY"
+          },
+          {
+            "name": "ACCT-ADDR-ZIP",
+            "pic": "X(10)",
+            "usage": "DISPLAY"
+          },
+          {
+            "name": "ACCT-GROUP-ID",
+            "pic": "X(10)",
+            "usage": "DISPLAY"
+          },
+          {
+            "name": "FILLER",
+            "pic": "X(178)",
+            "usage": "DISPLAY"
+          }
+        ]
+      }
+    },
+    {
+      "id": "OUTFILE",
+      "kind": "SEQUENTIAL",
+      "dsn": "AWS.M2.CARDDEMO.ACCTDATA.PSCOMP",
+      "recfm": "FB",
+      "lrecl": 107,
+      "evidence": "input/jcl/READACCT.jcl:37-40; input/cbl/CBACT01C.cbl:56-69",
+      "note": "OUT-ACCT-CURR-CYC-DEBIT is COMP-3"
+    },
+    {
+      "id": "ARRYFILE",
+      "kind": "SEQUENTIAL",
+      "dsn": "AWS.M2.CARDDEMO.ACCTDATA.ARRYPS",
+      "recfm": "FB",
+      "lrecl": 110,
+      "evidence": "input/jcl/READACCT.jcl:41-44; input/cbl/CBACT01C.cbl:71-78",
+      "note": "OCCURS 5 of (S9(10)V99 display, S9(10)V99 COMP-3)"
+    },
+    {
+      "id": "VBRCFILE",
+      "kind": "SEQUENTIAL",
+      "dsn": "AWS.M2.CARDDEMO.ACCTDATA.VBPS",
+      "recfm": "VB",
+      "lrecl": 84,
+      "evidence": "input/jcl/READACCT.jcl:45-48; input/cbl/CBACT01C.cbl:80-85",
+      "note": "record 10-80 bytes; writes length 12 (VB1) and 39 (VB2)"
+    }
+  ],
+  "steps": [
+    {
+      "id": "PREDEL",
+      "kind": "UTILITY",
+      "program": "IEFBR14",
+      "evidence": "input/jcl/READACCT.jcl:22-28",
+      "semantics": "delete OUTFILE, ARRYFILE, VBRCFILE if they exist (DISP=MOD,DELETE)",
+      "mapping": "UTIL-001"
+    },
+    {
+      "id": "STEP05",
+      "kind": "PROGRAM",
+      "program": "CBACT01C",
+      "evidence": "input/jcl/READACCT.jcl:32",
+      "pattern": "SEQUENTIAL_SCAN_MULTI_OUTPUT",
+      "reads": [
+        "ACCTFILE"
+      ],
+      "writes": [
+        "OUTFILE",
+        "ARRYFILE",
+        "VBRCFILE"
+      ],
+      "calls": [
+        "COBDATFT",
+        "CEE3ABD"
+      ],
+      "rules": [
+        "BR-CBACT01C-001",
+        "BR-CBACT01C-002",
+        "BR-CBACT01C-003",
+        "BR-CBACT01C-004",
+        "BR-CBACT01C-005",
+        "BR-CBACT01C-006",
+        "BR-CBACT01C-007",
+        "BR-COBDATFT-001",
+        "BR-COBDATFT-002",
+        "BR-COBDATFT-003"
+      ],
+      "per_record": [
+        "1300-POPUL-ACCT-RECORD \u2192 write OUTFILE",
+        "1400-POPUL-ARRAY-RECORD \u2192 write ARRYFILE",
+        "1500-POPUL-VBRC-RECORD \u2192 write VB1 (12 bytes), VB2 (39 bytes)"
+      ],
+      "evidence_flow": "input/cbl/CBACT01C.cbl:165-178"
+    }
+  ],
+  "exit_codes": {
+    "normal": 0,
+    "abend": "CEE3ABD code 999 (UTIL-002)"
+  },
+  "gaps": [
+    {
+      "id": "GAP-SCHED-001",
+      "severity": "HIGH",
+      "status": "WAIVED (Gate 1, 2026-12-07)",
+      "text": "No scheduler export; inter-job order is FRAMEWORK_DEFAULT"
+    },
+    {
+      "id": "GAP-EXPECTED-OUTPUTS",
+      "severity": "HIGH",
+      "status": "WAIVED (Gate 1)",
+      "text": "No legacy expected outputs under input/expected; reconciliation will be BLOCKED"
+    },
+    {
+      "id": "GAP-CBACT01C-DEBIT-DEFAULT",
+      "severity": "MEDIUM",
+      "status": "WAIVED (Gate 1)",
+      "text": "Zero cycle debit replaced by literal 2525.00 (CBACT01C.cbl:236-238); replicate as-is"
+    },
+    {
+      "id": "GAP-CBACT01C-ARRAY-LITERALS",
+      "severity": "MEDIUM",
+      "status": "OPEN",
+      "text": "ARRYFILE occurrences 1-3 use literals 1005.00/1525.00/-1025.00/-2500.00 (CBACT01C.cbl:253-261); replicate as-is"
+    },
+    {
+      "id": "GAP-COCDATFT",
+      "severity": "MEDIUM",
+      "status": "WAIVED (Gate 1)",
+      "text": "COBDATFT includes COPY COCDATFT, not in input/; behaviour taken from COBDATFT.asm and CODATECN.cpy only"
+    }
+  ]
+}

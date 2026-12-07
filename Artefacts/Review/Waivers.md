@@ -1,0 +1,8 @@
+# Waivers
+| Waiver | Gap | Granted by | Date | Scope |
+| :- | :- | :- | :- | :- |
+| W-001 | GAP-SCHED-001 / G1-003 / S-002 | bharat.shukla1 | 2026-12-07 | Job order READACCT → READCARD → INTCALC used as FRAMEWORK_DEFAULT |
+| W-002 | GAP-EXPECTED-OUTPUTS | bharat.shukla1 | 2026-12-07 | Build may proceed; reconciliation stays BLOCKED until outputs are supplied |
+| W-003 | GAP-CBACT04C-001 / G1-004 | bharat.shukla1 | 2026-12-07 | No fee logic generated |
+| W-004 | GAP-CBACT01C-DEBIT-DEFAULT | bharat.shukla1 | 2026-12-07 | 2525.00 default replicated as-is |
+| W-005 | GAP-COCDATFT | bharat.shukla1 | 2026-12-07 | COBDATFT behaviour from .asm only |
