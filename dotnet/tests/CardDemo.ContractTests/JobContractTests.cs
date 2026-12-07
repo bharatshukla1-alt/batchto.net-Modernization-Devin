@@ -84,7 +84,7 @@ public class JobContractTests(JobFixture fx) : IClassFixture<JobFixture>
     }
 
     [Fact]
-    public void Intcalc_balance_increases_by_its_interest_transactions_and_cycle_totals_reset()
+    public void Intcalc_updates_every_account_but_the_last_like_the_legacy_loop()
     {
         byte[] before = Legacy("AWS.M2.CARDDEMO.ACCTDATA.PS"), after = Output("AWS.M2.CARDDEMO.ACCTDATA.VSAM.KSDS");
         byte[] tran = Output("AWS.M2.CARDDEMO.SYSTRAN.G0001V00");
@@ -92,13 +92,16 @@ public class JobContractTests(JobFixture fx) : IClassFixture<JobFixture>
         Assert.NotEmpty(trans);
         Assert.All(trans, t => Assert.Equal("2026-12-07-08.00.00.000000", t.ProcTs));
         Assert.Equal(trans.Select(t => t.TranId).Distinct().Count(), trans.Count);
-        var tcatAccts = Enumerable.Range(0, Legacy("AWS.M2.CARDDEMO.TCATBALF.PS").Length / 50)
-            .Select(i => TranCatBalLayout.Parse(Legacy("AWS.M2.CARDDEMO.TCATBALF.PS").AsSpan(i * 50, 50).ToArray()).AcctId).ToHashSet();
+        var tcatOrder = Enumerable.Range(0, Legacy("AWS.M2.CARDDEMO.TCATBALF.PS").Length / 50)
+            .Select(i => TranCatBalLayout.Parse(Legacy("AWS.M2.CARDDEMO.TCATBALF.PS").AsSpan(i * 50, 50).ToArray()).AcctId).ToList();
+        long lastAcct = tcatOrder[^1];
+        var tcatAccts = tcatOrder.Where(id => id != lastAcct).ToHashSet();
         for (int i = 0; i < before.Length / 300; i++)
         {
             var b = AccountLayout.Parse(before.AsSpan(i * 300, 300).ToArray());
             var a = AccountLayout.Parse(after.AsSpan(i * 300, 300).ToArray());
             decimal interest = trans.Where(t => t.Desc == $"Int. for a/c {b.AcctId:D11}").Sum(t => t.Amount);
+            if (b.AcctId == lastAcct) { Assert.True(before.AsSpan(i * 300, 300).SequenceEqual(after.AsSpan(i * 300, 300))); continue; }
             Assert.Equal(b.CurrBal + interest, a.CurrBal);
             if (tcatAccts.Contains(b.AcctId)) { Assert.Equal(0m, a.CurrCycCredit); Assert.Equal(0m, a.CurrCycDebit); }
             Assert.True(before.AsSpan(i * 300 + 122, 178).SequenceEqual(after.AsSpan(i * 300 + 122, 178)));

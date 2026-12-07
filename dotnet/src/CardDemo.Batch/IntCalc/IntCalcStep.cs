@@ -78,7 +78,8 @@ public sealed class IntCalcStep(
                     ComputeFees();
                 }
             }
-            UpdateAccount(lastAcct);
+            // The legacy loop sets END-OF-FILE inside the IF, so its ELSE branch (1050-UPDATE-ACCOUNT) never runs and
+            // the last account's interest is not rewritten (BR-CBACT04C-009, CBACT04C.cbl:188-215).
             Commit(lastAcct, force: true);
         }
         catch (Exception ex) when (ex is not AbendException)
@@ -95,6 +96,8 @@ public sealed class IntCalcStep(
     private decimal GetInterestRate(string groupId, TranCatBalRecord tcat)
     {
         if (discgrpFile.TryRead(DisGroupLayout.Key(groupId, tcat.TypeCd, tcat.CatCd), out var dg)) return dg.IntRate;
+        sysout("DISCLOSURE GROUP RECORD MISSING");
+        sysout("TRY WITH DEFAULT GROUP CODE");
         return discgrpFile.TryRead(DisGroupLayout.Key("DEFAULT", tcat.TypeCd, tcat.CatCd), out dg) ? dg.IntRate : Abend<decimal>("DISCGRP DEFAULT NOT FOUND", "23");
     }
 
