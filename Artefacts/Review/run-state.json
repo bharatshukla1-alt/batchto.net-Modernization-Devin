@@ -43,6 +43,16 @@
       "waivers": [
         "W-008"
       ]
+    },
+    "3": {
+      "status": "CONDITIONAL",
+      "by": "bharat.shukla1",
+      "at": "2026-12-07T04:37:55",
+      "report": "Artefacts/Audits/Quality-Security-Audit-Report.md",
+      "sha256": "06048c1532284e3ff199747cb7ce595c9b39a7ef1e8f2a4501327368a11ef4fb",
+      "waivers": [
+        "W-009"
+      ]
     }
   }
 }

@@ -9,3 +9,4 @@
 | W-006 | SR-001 | bharat.shukla1 | 2026-12-07 | Solution regenerated in step 5 |
 | W-007 | SR-002 GAP-CBACT02C-CVV | bharat.shukla1 | 2026-12-07 | Mask CARD-CVV-CD as *** in READCARD log output (intentional deviation from legacy SYSOUT) |
 | W-008 | G2-001 / G2-002 | bharat.shukla1 (approved Gate 2 without choosing) | 2026-12-07 | Keep file-backed EBCDIC KSDS stores and in-process coordinator for this release; SQL store + scheduler deferred |
+| W-009 | G3-001 GAP-EXPECTED-OUTPUTS | bharat.shukla1 | 2026-12-07 | Final acceptance without legacy-output parity proof; reconciliation stays BLOCKED and must be rerun when input/expected is supplied |
