@@ -6,6 +6,7 @@ CREATE TABLE IF NOT EXISTS BATCH_STEP_CHECKPOINT (
     LastProcessedKey TEXT NULL,     -- e.g. '000000450000_01_0005'
     ProcessedCount BIGINT NOT NULL DEFAULT 0,
     LastCheckpointUtc TEXT NOT NULL,
+    StateJson TEXT NULL,             -- step-specific restart state (e.g. tran-id suffix, output byte length)
     ErrorMessage TEXT NULL,
     PRIMARY KEY (JobId, StepName)
 );

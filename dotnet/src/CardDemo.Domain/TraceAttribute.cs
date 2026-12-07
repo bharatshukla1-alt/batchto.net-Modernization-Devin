@@ -2,6 +2,7 @@ using System;
 
 namespace CardDemo.Domain.Attributes
 {
+    [Trace("Artefacts/Planning/DotNet-Batch-Architecture-Plan.md", Ir = "trace")]
     [AttributeUsage(AttributeTargets.All, AllowMultiple = true)]
     public sealed class TraceAttribute : Attribute
     {

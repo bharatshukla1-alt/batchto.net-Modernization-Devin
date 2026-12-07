@@ -1,60 +1,27 @@
-using System;
 using CardDemo.Domain.Attributes;
 
-namespace CardDemo.Domain.Models
-{
-    [Trace("cpy/CVTRA01Y.cpy", Ir = "dr:TCATBALF")]
-    public record TransCatBalanceRecord(
-        long AccountId,
-        string TypeCd,
-        int CatCd,
-        decimal Balance
-    );
+namespace CardDemo.Domain.Models;
 
-    [Trace("cpy/CVACT01Y.cpy", Ir = "dr:ACCTFILE")]
-    public record AccountRecord(
-        long AccountId,
-        string ActiveStatus,
-        decimal CurrentBalance,
-        decimal CreditLimit,
-        decimal CashCreditLimit,
-        string OpenDate,
-        string ExpirationDate,
-        string ReissueDate,
-        decimal CurrCycCredit,
-        decimal CurrCycDebit,
-        string GroupId
-    );
+[Trace("input/cpy/CVACT01Y.cpy:4-17", Ir = "record:ACCOUNT-RECORD")]
+public sealed record AccountRecord(
+    long AcctId, string ActiveStatus, decimal CurrBal, decimal CreditLimit, decimal CashCreditLimit,
+    string OpenDate, string ExpirationDate, string ReissueDate, decimal CurrCycCredit, decimal CurrCycDebit,
+    string AddrZip, string GroupId, byte[] Raw);
 
-    [Trace("cpy/CVTRA02Y.cpy", Ir = "dr:DISCGRP")]
-    public record DisclosureGroupRecord(
-        string GroupId,
-        string TypeCd,
-        int CatCd,
-        decimal InterestRate
-    );
+[Trace("input/cpy/CVACT02Y.cpy:4-11", Ir = "record:CARD-RECORD")]
+public sealed record CardRecord(
+    string CardNum, long AcctId, int CvvCd, string EmbossedName, string ExpirationDate, string ActiveStatus, string Filler);
 
-    [Trace("cpy/CVACT03Y.cpy", Ir = "dr:XREFFIL1")]
-    public record CardXrefRecord(
-        string CardNumber,
-        int CustId,
-        long AccountId
-    );
+[Trace("input/cpy/CVACT03Y.cpy:4-8", Ir = "record:CARD-XREF-RECORD")]
+public sealed record CardXrefRecord(string CardNum, long CustId, long AcctId);
 
-    [Trace("cpy/CVTRA05Y.cpy", Ir = "dr:TRANSACT")]
-    public record TransactionRecord(
-        string TransId,
-        string TypeCd,
-        int CatCd,
-        string Source,
-        string Description,
-        decimal Amount,
-        string CardNumber,
-        int MerchantId,
-        string MerchantName,
-        string MerchantCity,
-        string MerchantZip,
-        string OrigTs,
-        string ProcTs
-    );
-}
+[Trace("input/cpy/CVTRA01Y.cpy:4-10", Ir = "record:TRAN-CAT-BAL-RECORD")]
+public sealed record TranCatBalRecord(long AcctId, string TypeCd, int CatCd, decimal Balance);
+
+[Trace("input/cpy/CVTRA02Y.cpy:4-10", Ir = "record:DIS-GROUP-RECORD")]
+public sealed record DisGroupRecord(string GroupId, string TypeCd, int CatCd, decimal IntRate);
+
+[Trace("input/cpy/CVTRA05Y.cpy:4-18", Ir = "record:TRAN-RECORD")]
+public sealed record TranRecord(
+    string TranId, string TypeCd, int CatCd, string Source, string Desc, decimal Amount, long MerchantId,
+    string MerchantName, string MerchantCity, string MerchantZip, string CardNum, string OrigTs, string ProcTs);
