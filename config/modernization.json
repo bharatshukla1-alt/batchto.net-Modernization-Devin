@@ -28,5 +28,8 @@
     "CBACT01C",
     "CBACT02C",
     "CBACT04C"
+  ],
+  "legacy_parity_reports": [
+    "Artefacts/Reports/Golden-Fixture-Parity-Report.md"
   ]
 }

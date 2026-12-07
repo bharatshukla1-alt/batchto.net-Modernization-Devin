@@ -1,5 +1,9 @@
 # Golden-Fixture Parity Report (off-host legacy run)
-Run: 2026-12-07. Legacy side: golden outputs in `TCS-Devin-Sandbox/ts-cobol-carddemo` @ `282e30c` (`fixtures/interest`, `fixtures/read-masters`), recorded by running the same CBACT01C/CBACT02C/CBACT04C source (identical to `input/cbl`) under GnuCOBOL 3 `-std=ibm -fsign=EBCDIC`, clock `2022-07-05 10:00:00.00`. Not a z/OS run; COBDATFT in that estate is a stand-in, not the HLASM module.
+Run: 2026-12-07.
+
+Legacy side: golden outputs in `TCS-Devin-Sandbox/ts-cobol-carddemo` @ `282e30c` (`fixtures/interest`, `fixtures/read-masters`), recorded by running the same CBACT01C/CBACT02C/CBACT04C source (identical to `input/cbl`) under GnuCOBOL 3 `-std=ibm -fsign=EBCDIC`, clock `2022-07-05 10:00:00.00`. Not a z/OS run; COBDATFT in that estate is a stand-in, not the HLASM module.
+Overall datasets: PASS (9 cases; SYSOUT differences PAR-003..005 explained below)
+
 Candidate: `CardDemo.Host` via `tools/legacy-fixture-parity/carddemo_candidate.py` (ASCII fixture text <-> IBM037 at the boundary, COMP-3 bytes untouched); comparator: the estate's copybook-driven `tools/parity/compare.py` (field level, COMP-3/zoned/EBCDIC decoded), scoped to READACCT.STEP05, READCARD.STEP05, INTCALC.STEP15.
 
 | Case | Datasets | Records | Fields | SYSOUT | Result |
