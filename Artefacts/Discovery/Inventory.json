@@ -1,0 +1,473 @@
+{
+  "source_root": "input",
+  "file_count": 48,
+  "kinds": {
+    "cobol": 3,
+    "copybook": 28,
+    "data-ebcdic": 11,
+    "data-binary": 1,
+    "assembler": 2,
+    "jcl": 3
+  },
+  "cobol_features": {
+    "batch": 3
+  },
+  "pipelines": [
+    "batchto-net-modernization"
+  ],
+  "unsupported": {},
+  "utilities": [
+    "IEFBR14"
+  ],
+  "runtime_calls": [
+    "CEE3ABD"
+  ],
+  "assembler_called": [
+    "COBDATFT"
+  ],
+  "assembler_uncalled": [
+    "MVSWAIT"
+  ],
+  "copybooks_unreferenced": [
+    "COADM02Y",
+    "COCOM01Y",
+    "COMEN02Y",
+    "COSTM01",
+    "COTTL01Y",
+    "CSDAT01Y",
+    "CSLKPCDY",
+    "CSMSG01Y",
+    "CSMSG02Y",
+    "CSSETATY",
+    "CSSTRPFY",
+    "CSUSR01Y",
+    "CSUTLDPY",
+    "CSUTLDWY",
+    "CUSTREC",
+    "CVCRD01Y",
+    "CVCUS01Y",
+    "CVTRA03Y",
+    "CVTRA04Y",
+    "CVTRA06Y",
+    "CVTRA07Y"
+  ],
+  "gaps": [
+    {
+      "id": "GAP-INV-CALL-CEE3ABD",
+      "severity": "MEDIUM",
+      "text": "CALL 'CEE3ABD' has no source (runtime/system API: map in utility-mapping)"
+    },
+    {
+      "id": "GAP-INV-SCHED",
+      "severity": "HIGH",
+      "text": "JCL present but no scheduler export: job order cannot be proven"
+    }
+  ],
+  "files": [
+    {
+      "path": "input/cbl/CBACT01C.cbl",
+      "member": "CBACT01C",
+      "kind": "cobol",
+      "bytes": 17450,
+      "sha256": "f8eb6e3a561ff96a1889a8f777a8998850a11dddae221da2c5018067d7b95551",
+      "features": [
+        "batch"
+      ],
+      "copies": [
+        "CODATECN",
+        "CVACT01Y"
+      ],
+      "calls": [
+        "CEE3ABD",
+        "COBDATFT"
+      ]
+    },
+    {
+      "path": "input/cbl/CBACT02C.cbl",
+      "member": "CBACT02C",
+      "kind": "cobol",
+      "bytes": 14096,
+      "sha256": "d290cbbbec1e25859847d9dfe6b28040cd6b09c3b71747e39de7b4713d838e76",
+      "features": [
+        "batch"
+      ],
+      "copies": [
+        "CVACT02Y"
+      ],
+      "calls": [
+        "CEE3ABD"
+      ]
+    },
+    {
+      "path": "input/cbl/CBACT04C.cbl",
+      "member": "CBACT04C",
+      "kind": "cobol",
+      "bytes": 52479,
+      "sha256": "5084bb8b0c9a0f0199f737487ae1863f12e43cabbdc459a62b6b67bedc683cc4",
+      "features": [
+        "batch"
+      ],
+      "copies": [
+        "CVACT01Y",
+        "CVACT03Y",
+        "CVTRA01Y",
+        "CVTRA02Y",
+        "CVTRA05Y"
+      ],
+      "calls": [
+        "CEE3ABD"
+      ]
+    },
+    {
+      "path": "input/cpy/COADM02Y.cpy",
+      "member": "COADM02Y",
+      "kind": "copybook",
+      "bytes": 5014,
+      "sha256": "86d4b5b5c89449126b2a37bb46458fe451a2523490d3c7f7f9c35d36199fe6b3"
+    },
+    {
+      "path": "input/cpy/COCOM01Y.cpy",
+      "member": "COCOM01Y",
+      "kind": "copybook",
+      "bytes": 2714,
+      "sha256": "77097557ee4c365f62138328d3e280ce7aba5f81d418c6f16434f0fbb2aafa6c"
+    },
+    {
+      "path": "input/cpy/CODATECN.cpy",
+      "member": "CODATECN",
+      "kind": "copybook",
+      "bytes": 2723,
+      "sha256": "8efc6b6d79bd46d65fcdc4e6a8e3778511fca76054f3fbae8e3075b0a2aa8fb1"
+    },
+    {
+      "path": "input/cpy/COMEN02Y.cpy",
+      "member": "COMEN02Y",
+      "kind": "copybook",
+      "bytes": 5324,
+      "sha256": "433f5b373c2a42c3c83d62eef1dfb5b101265a9db62e42857ba58acf8c50011d"
+    },
+    {
+      "path": "input/cpy/COSTM01.CPY",
+      "member": "COSTM01",
+      "kind": "copybook",
+      "bytes": 1999,
+      "sha256": "108170f314aa951281fdda321c4609c89638caee8d4d7085d08cdca5dc6bec36"
+    },
+    {
+      "path": "input/cpy/COTTL01Y.cpy",
+      "member": "COTTL01Y",
+      "kind": "copybook",
+      "bytes": 1642,
+      "sha256": "5032bfa9428354bb4a62e8c82ba1efa7dcf6b80f27544ad99a81c8a8df8ed41b"
+    },
+    {
+      "path": "input/cpy/CSDAT01Y.cpy",
+      "member": "CSDAT01Y",
+      "kind": "copybook",
+      "bytes": 3234,
+      "sha256": "61dd7b01d974c13cd47f71774c613dd67996418a22fae730d09b246c0b710ad7"
+    },
+    {
+      "path": "input/cpy/CSLKPCDY.cpy",
+      "member": "CSLKPCDY",
+      "kind": "copybook",
+      "bytes": 51399,
+      "sha256": "098d384b9580abd5b4b77ae9c33b8cb65b28be45390130b22c48c3714200cca2"
+    },
+    {
+      "path": "input/cpy/CSMSG01Y.cpy",
+      "member": "CSMSG01Y",
+      "kind": "copybook",
+      "bytes": 1533,
+      "sha256": "ef8ce44572885d63e46a02516f992cabbbc57ea94235000fd376325750e26eda"
+    },
+    {
+      "path": "input/cpy/CSMSG02Y.cpy",
+      "member": "CSMSG02Y",
+      "kind": "copybook",
+      "bytes": 1921,
+      "sha256": "0238a3a75e723272e0c287b46a52d365de8549dada1a73d15df75660ad7bd2ea"
+    },
+    {
+      "path": "input/cpy/CSSETATY.cpy",
+      "member": "CSSETATY",
+      "kind": "copybook",
+      "bytes": 1885,
+      "sha256": "45000f93a9be6e8132262e53faa1db03ab1f20fbee4063272b890837216d1fcb",
+      "classified_by": "extension"
+    },
+    {
+      "path": "input/cpy/CSSTRPFY.cpy",
+      "member": "CSSTRPFY",
+      "kind": "copybook",
+      "bytes": 6603,
+      "sha256": "751bc1a625114a8660ee2172b70cdea135c259652d2305a2bfda25ff4cf34853",
+      "classified_by": "extension"
+    },
+    {
+      "path": "input/cpy/CSUSR01Y.cpy",
+      "member": "CSUSR01Y",
+      "kind": "copybook",
+      "bytes": 1582,
+      "sha256": "37c34094dc4124bc6255e0b06a0387442f4f0dd9d51dd6623b559d370aa0d2cb"
+    },
+    {
+      "path": "input/cpy/CSUTLDPY.cpy",
+      "member": "CSUTLDPY",
+      "kind": "copybook",
+      "bytes": 13061,
+      "sha256": "80f83e3d55ff84c0d9088e68399f30ebad4db763280d47bdec220eadc45ba2af",
+      "classified_by": "extension"
+    },
+    {
+      "path": "input/cpy/CSUTLDWY.cpy",
+      "member": "CSUTLDWY",
+      "kind": "copybook",
+      "bytes": 5263,
+      "sha256": "ecba6f07ea9db7c6f58f7fc1c5227179e8b80299f79a04743c6adb9f08190a1a"
+    },
+    {
+      "path": "input/cpy/CUSTREC.cpy",
+      "member": "CUSTREC",
+      "kind": "copybook",
+      "bytes": 1518,
+      "sha256": "f87a0a041fbd8f38dc9c23a9519b917af9c7008527e9cb924f91c2fb4e0a2ecc"
+    },
+    {
+      "path": "input/cpy/CVACT01Y.cpy",
+      "member": "CVACT01Y",
+      "kind": "copybook",
+      "bytes": 1125,
+      "sha256": "81a08bad15af5664326a6f0af3650f570821c4857ffdec3a6a39f91f07dca728"
+    },
+    {
+      "path": "input/cpy/CVACT02Y.cpy",
+      "member": "CVACT02Y",
+      "kind": "copybook",
+      "bytes": 730,
+      "sha256": "9f1c62ef31b9d541712f1ed28f79e011ea7338611f5e0f30f2e1cbf624181223"
+    },
+    {
+      "path": "input/cpy/CVACT03Y.cpy",
+      "member": "CVACT03Y",
+      "kind": "copybook",
+      "bytes": 736,
+      "sha256": "ffc6079e09b28739e154bf6c1e1c36d408209faa91f6cf7008078dc596a1c370"
+    },
+    {
+      "path": "input/cpy/CVCRD01Y.cpy",
+      "member": "CVCRD01Y",
+      "kind": "copybook",
+      "bytes": 3436,
+      "sha256": "52b6dbe09f7648f3fdbd7c00f4683d434fe6b631f6c8854466a24f42c1c92445"
+    },
+    {
+      "path": "input/cpy/CVCUS01Y.cpy",
+      "member": "CVCUS01Y",
+      "kind": "copybook",
+      "bytes": 1588,
+      "sha256": "944fd9a8eb10a683d0db97b9a87f2151982f649970287eb74358826056af25f8"
+    },
+    {
+      "path": "input/cpy/CVTRA01Y.cpy",
+      "member": "CVTRA01Y",
+      "kind": "copybook",
+      "bytes": 898,
+      "sha256": "50637f13692c89b17a2fc60d249dc54e9eb3569d933afca3cdcf65b491a9d5ba"
+    },
+    {
+      "path": "input/cpy/CVTRA02Y.cpy",
+      "member": "CVTRA02Y",
+      "kind": "copybook",
+      "bytes": 898,
+      "sha256": "7828fae489c59944b4310e223028a8d3a525ccf4ead113c062bcaff04b52bf9c"
+    },
+    {
+      "path": "input/cpy/CVTRA03Y.cpy",
+      "member": "CVTRA03Y",
+      "kind": "copybook",
+      "bytes": 655,
+      "sha256": "fb15dbc4a6924cbddce0704932f9e61c067ac10004cd00839dff0ed7c7bb0667"
+    },
+    {
+      "path": "input/cpy/CVTRA04Y.cpy",
+      "member": "CVTRA04Y",
+      "kind": "copybook",
+      "bytes": 817,
+      "sha256": "89803bc13a06347e1f3d8a599a5383b87235b203dce9f18a486bc233186479f8"
+    },
+    {
+      "path": "input/cpy/CVTRA05Y.cpy",
+      "member": "CVTRA05Y",
+      "kind": "copybook",
+      "bytes": 1546,
+      "sha256": "d7bde0e78ff608497087b9909c889ed39e347269f964bda767b92b547fbb5fec"
+    },
+    {
+      "path": "input/cpy/CVTRA06Y.cpy",
+      "member": "CVTRA06Y",
+      "kind": "copybook",
+      "bytes": 1538,
+      "sha256": "c5c69f1b86c5a10156d3c5881d7cf387e6b925aae32825360f85bf4056a554a1"
+    },
+    {
+      "path": "input/cpy/CVTRA07Y.cpy",
+      "member": "CVTRA07Y",
+      "kind": "copybook",
+      "bytes": 5758,
+      "sha256": "72ba597b1a40e1e6cf908e15da9e6a818a0ab899ef1d27d15edeb074963102fa"
+    },
+    {
+      "path": "input/data/EBCDIC/AWS.M2.CARDDEMO.ACCDATA.PS",
+      "member": "AWS.M2.CARDDEMO.ACCDATA",
+      "kind": "data-ebcdic",
+      "bytes": 15000,
+      "sha256": "23167cdff65ca6dfa2e5bccee89112e3e83a80247a38e251f3981377ab098ec9"
+    },
+    {
+      "path": "input/data/EBCDIC/AWS.M2.CARDDEMO.ACCTDATA.PS",
+      "member": "AWS.M2.CARDDEMO.ACCTDATA",
+      "kind": "data-ebcdic",
+      "bytes": 15000,
+      "sha256": "23167cdff65ca6dfa2e5bccee89112e3e83a80247a38e251f3981377ab098ec9"
+    },
+    {
+      "path": "input/data/EBCDIC/AWS.M2.CARDDEMO.CARDDATA.PS",
+      "member": "AWS.M2.CARDDEMO.CARDDATA",
+      "kind": "data-ebcdic",
+      "bytes": 7500,
+      "sha256": "b5d968b6865bd48fb45928ef6cacce9b6aacdaec7b51cfcc9819b9fafcaed3e5"
+    },
+    {
+      "path": "input/data/EBCDIC/AWS.M2.CARDDEMO.CARDXREF.PS",
+      "member": "AWS.M2.CARDDEMO.CARDXREF",
+      "kind": "data-ebcdic",
+      "bytes": 2500,
+      "sha256": "b07ab2e5fa2500501c1dcaffe478ee74c4562a290174020a093dfa6f0e6325d3"
+    },
+    {
+      "path": "input/data/EBCDIC/AWS.M2.CARDDEMO.CUSTDATA.PS",
+      "member": "AWS.M2.CARDDEMO.CUSTDATA",
+      "kind": "data-ebcdic",
+      "bytes": 25000,
+      "sha256": "0435915cd35ea3077bad9d391fea1520bc7f30ec06d6e29fbe68290f3d6f27f3"
+    },
+    {
+      "path": "input/data/EBCDIC/AWS.M2.CARDDEMO.DALYTRAN.PS",
+      "member": "AWS.M2.CARDDEMO.DALYTRAN",
+      "kind": "data-ebcdic",
+      "bytes": 105000,
+      "sha256": "479b1f99cb7adcd9b79e94708f04c8bde0a010ba87f2ed69ba8af1effe57d076"
+    },
+    {
+      "path": "input/data/EBCDIC/AWS.M2.CARDDEMO.DALYTRAN.PS.INIT",
+      "member": "AWS.M2.CARDDEMO.DALYTRAN.PS",
+      "kind": "data-binary",
+      "bytes": 350,
+      "sha256": "aef36e51163a80999656487416e9edeec70b1e190fc70185c8e86c577e135073"
+    },
+    {
+      "path": "input/data/EBCDIC/AWS.M2.CARDDEMO.DISCGRP.PS",
+      "member": "AWS.M2.CARDDEMO.DISCGRP",
+      "kind": "data-ebcdic",
+      "bytes": 2550,
+      "sha256": "722df78926c1ac01ed8e1138d2bba72593ac21046c994685c64fc7c87a5851d3"
+    },
+    {
+      "path": "input/data/EBCDIC/AWS.M2.CARDDEMO.TCATBALF.PS",
+      "member": "AWS.M2.CARDDEMO.TCATBALF",
+      "kind": "data-ebcdic",
+      "bytes": 2500,
+      "sha256": "725dbe47d34d67053090efde8819af686ce424ed9dc0c8fd3f33cd1bf786b68a"
+    },
+    {
+      "path": "input/data/EBCDIC/AWS.M2.CARDDEMO.TRANCATG.PS",
+      "member": "AWS.M2.CARDDEMO.TRANCATG",
+      "kind": "data-ebcdic",
+      "bytes": 1080,
+      "sha256": "3c171c53c0b90ec7b0c267305cf5ba051825dfff78021425c601141f2f3c99e2"
+    },
+    {
+      "path": "input/data/EBCDIC/AWS.M2.CARDDEMO.TRANTYPE.PS",
+      "member": "AWS.M2.CARDDEMO.TRANTYPE",
+      "kind": "data-ebcdic",
+      "bytes": 420,
+      "sha256": "97735eb6979387143a98947a0681aed745a63c6a1f7dfbea1667dd4a6d567cf2"
+    },
+    {
+      "path": "input/data/EBCDIC/AWS.M2.CARDDEMO.USRSEC.PS",
+      "member": "AWS.M2.CARDDEMO.USRSEC",
+      "kind": "data-ebcdic",
+      "bytes": 800,
+      "sha256": "8608d4b8a03f7587c1493282f9337ab24fdf527d0aadbdb85dc3713dccdc6fc8"
+    },
+    {
+      "path": "input/asm/COBDATFT.asm",
+      "member": "COBDATFT",
+      "kind": "assembler",
+      "bytes": 2494,
+      "sha256": "f0f69d4e8a3cd5b378ded9bd9dd4175d5d4c971762b6be82ee4f29ee0ab8dfce"
+    },
+    {
+      "path": "input/asm/MVSWAIT.asm",
+      "member": "MVSWAIT",
+      "kind": "assembler",
+      "bytes": 1499,
+      "sha256": "7ce0239ae81d44e6d58102e6e467ec1c256066526070b7847570b1343bbbcab1"
+    },
+    {
+      "path": "input/jcl/INTCALC.jcl",
+      "member": "INTCALC",
+      "kind": "jcl",
+      "bytes": 2964,
+      "sha256": "61afa664a807558e58213641d9f3317ab3b354a350c4c1536a630897d194d275",
+      "programs": [
+        "CBACT04C"
+      ],
+      "procs": [],
+      "datasets": [
+        "AWS.M2.CARDDEMO.ACCTDATA.VSAM.KSDS",
+        "AWS.M2.CARDDEMO.CARDXREF.VSAM.AIX.PATH",
+        "AWS.M2.CARDDEMO.CARDXREF.VSAM.KSDS",
+        "AWS.M2.CARDDEMO.DISCGRP.VSAM.KSDS",
+        "AWS.M2.CARDDEMO.LOADLIB",
+        "AWS.M2.CARDDEMO.SYSTRAN(+1)",
+        "AWS.M2.CARDDEMO.TCATBALF.VSAM.KSDS"
+      ]
+    },
+    {
+      "path": "input/jcl/READACCT.jcl",
+      "member": "READACCT",
+      "kind": "jcl",
+      "bytes": 2407,
+      "sha256": "0965badda9c801df4f86e74755b66325764d8d1a840c615e6552b660f6401f15",
+      "programs": [
+        "CBACT01C",
+        "IEFBR14"
+      ],
+      "procs": [],
+      "datasets": [
+        "AWS.M2.CARDDEMO.ACCTDATA.ARRYPS",
+        "AWS.M2.CARDDEMO.ACCTDATA.PSCOMP",
+        "AWS.M2.CARDDEMO.ACCTDATA.VBPS",
+        "AWS.M2.CARDDEMO.ACCTDATA.VSAM.KSDS",
+        "AWS.M2.CARDDEMO.LOADLIB"
+      ]
+    },
+    {
+      "path": "input/jcl/READCARD.jcl",
+      "member": "READCARD",
+      "kind": "jcl",
+      "bytes": 2117,
+      "sha256": "1b1ac8b46a655783bcf7f5e86d238f05b91b10c846928edf54d07eddd46206bd",
+      "programs": [
+        "CBACT02C"
+      ],
+      "procs": [],
+      "datasets": [
+        "AWS.M2.CARDDEMO.CARDDATA.VSAM.KSDS",
+        "AWS.M2.CARDDEMO.LOADLIB"
+      ]
+    }
+  ]
+}

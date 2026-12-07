@@ -1,0 +1,32 @@
+{
+  "app": "CardDemo",
+  "source_root": "input",
+  "target_root": "dotnet",
+  "target_framework": "net8.0",
+  "solution": "dotnet/CardDemo.Modernized.sln",
+  "project_prefix": "CardDemo",
+  "database": "SqlServer|PostgreSql|Sqlite",
+  "scheduler": "Quartz|Hangfire|External",
+  "encoding": {
+    "code_page": "IBM037",
+    "record_formats": [
+      "FB"
+    ]
+  },
+  "legacy_expected_outputs": "input/expected",
+  "legacy_test_inputs": "input/data",
+  "pipelines": [
+    "batch"
+  ],
+  "auto_approve_gates": false,
+  "workloads": [
+    "INTCALC",
+    "READACCT",
+    "READCARD"
+  ],
+  "programs": [
+    "CBACT01C",
+    "CBACT02C",
+    "CBACT04C"
+  ]
+}
