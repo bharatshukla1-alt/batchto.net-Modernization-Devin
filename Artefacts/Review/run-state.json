@@ -23,6 +23,16 @@
         "GAP-EXPECTED-OUTPUTS",
         "GAP-COCDATFT"
       ]
+    },
+    "3b": {
+      "status": "CONDITIONAL",
+      "by": "bharat.shukla1",
+      "at": "2026-12-07T03:22:37",
+      "report": "Artefacts/Review/Spec-Review-Gate-Report.md",
+      "sha256": "6bd936ff78291e78384ab04795b6f31d35b3035d43dbefe73aa75d05aa110206",
+      "waivers": [
+        "SR-001"
+      ]
     }
   }
 }
