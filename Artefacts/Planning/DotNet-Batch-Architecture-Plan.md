@@ -40,6 +40,6 @@ Inputs: `Artefacts/Planning/{READACCT,READCARD,INTCALC}-IR.json`, ADR-001..005, 
 | GAP-CBACT01C-DEBIT-DEFAULT 2525.00 | MEDIUM | Waived; replicate |
 | GAP-CBACT01C-ARRAY-LITERALS | MEDIUM | Open; replicate |
 | GAP-COCDATFT | MEDIUM | Waived |
-| GAP-CBACT02C-CVV | MEDIUM | Open; needs masking decision |
+| GAP-CBACT02C-CVV | MEDIUM | Decided W-007: mask CVV in log |
 | GAP-INTCALC-TS | MEDIUM | Open; clock injected |
 | GAP-COLLATION | LOW | Open; verify key order on load |

@@ -114,7 +114,7 @@
     {
       "id": "GAP-CBACT02C-CVV",
       "severity": "MEDIUM",
-      "status": "OPEN",
+      "status": "DECIDED (W-007): mask CVV in log output; SYSOUT parity excludes CARD-CVV-CD",
       "text": "SYSOUT prints CARD-CVV-CD (CBACT02C.cbl:78 DISPLAY CARD-RECORD); parity vs PCI masking needs a decision"
     }
   ]
