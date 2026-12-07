@@ -1,26 +1,16 @@
 # Discovery Review Gate Report (GATE 1)
+Run: 2026-12-07, skill `batch-modernization-skills:discovery-review-gate`, against existing `Artefacts/Discovery/**` (commit c54cf66).
 
-**Execution Date**: 2026-10-20  
-**Workloads Audited**: `INTCALC`, `READACCT`, `READCARD`  
-**Programs Audited**: `CBACT04C`, `CBACT01C`, `CBACT02C`  
+Gate Status: CONDITIONAL (after loop-back 1: G1-001 CBACT04C fixed, CBACT01C/02C BRE still lack line ids; G1-002 fixed; G1-003 marked GAP, needs user scheduler export or waiver)
 
-## 1. Component Completeness Checklist
-- [x] JCL source jobs present in `jcl/` (`INTCALC.jcl`, `READACCT.jcl`, `READCARD.jcl`)
-- [x] COBOL batch programs present in `cbl/` (`CBACT04C.cbl`, `CBACT01C.cbl`, `CBACT02C.cbl`)
-- [x] Copybooks present in `cpy/` (`CVACT01Y`, `CVTRA01Y`, `CVTRA02Y`, `CVACT03Y`, `CVTRA05Y`, etc.)
-- [x] EBCDIC test datasets present in `data/EBCDIC/`
-- [x] Jcl-Facts generated in `Artefacts/Discovery/Workloads/`
-- [x] Program-Facts generated in `Artefacts/Discovery/Programs/`
-- [x] Business rules (BRE) extracted with source line evidence in `Artefacts/Discovery/Rules/`
-- [x] Batch Schedule Graph created in `Artefacts/Discovery/Workloads/Batch-Schedule-Graph.json`
+| ID | Severity | Evidence | Required action | Owning skill |
+| :- | :- | :- | :- | :- |
+| G1-001 | HIGH | `Artefacts/Discovery/Rules/*-BRE.md` have no `BR-<PROGRAM>-NNN` ids; evidence cites paragraphs, not lines (e.g. `input/cbl/CBACT04C.cbl:462-464` COMPUTE WS-MONTHLY-INT uncited by line) | Regenerate BRE with ids + file:line | batch-legacy-discovery Part 3 |
+| G1-002 | HIGH | `input/asm/COBDATFT.asm` called from `input/cbl/CBACT01C.cbl:231`; no facts/BRE for the assembler date-format logic | Add assembler facts/BRE | batch-legacy-discovery (no part covers asm) |
+| G1-003 | HIGH | `Batch-Schedule-Graph.json` edges READACCT→READCARD→INTCALC have no scheduler/JCL evidence or provenance; no `input/ca7/` | Mark edges `FRAMEWORK_DEFAULT` + GAP, ask user for scheduler export | batch-legacy-discovery Part 4 |
+| G1-004 | MEDIUM | `input/cbl/CBACT04C.cbl:518-520` 1400-COMPUTE-FEES is a stub ("To be implemented") | Record as GAP (no fee rule) | batch-legacy-discovery Part 3 |
+| G1-005 | LOW | 21 of 28 copybooks unreferenced by batch programs (CICS copybooks e.g. COMEN02Y, COADM02Y) | Classify out-of-scope | discovery-review-gate |
+| G1-006 | LOW | IEFBR14 (READACCT PREDEL) is a system utility, not a missing program | Utility catalogue | discovery-review-gate |
+| G1-007 | LOW | CEE3ABD (LE abend) called by all 3 programs; no target mapping | Map to exception/exit code | batch-target-planning |
 
-## 2. Findings & Gaps Summary
-- **Critical Gaps**: 0
-- **Warnings**: 0
-- **Informational**:
-  - `INTCALC` executes `CBACT04C` reading `TCATBALF`, `ACCTFILE`, `DISCGRP`, `XREFFIL1` and writes `TRANSACT`.
-  - Checkpoint and control break boundary detection confirmed on `TRANCAT-ACCT-ID`.
-
-## 3. Review Verdict
-**Status**: `APPROVED`  
-Ready to advance to **Phase 3: Target Planning**.
+Coverage: 3/3 JCL → Jcl-Facts; 3/3 programs → Program-Facts + BRE; 0 missing copybooks.

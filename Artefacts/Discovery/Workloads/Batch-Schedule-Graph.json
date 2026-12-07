@@ -11,7 +11,9 @@
       "successors": [
         "READCARD"
       ],
-      "scheduleFrequency": "Daily"
+      "scheduleFrequency": "Daily",
+      "provenance": "FRAMEWORK_DEFAULT",
+      "gap": "GAP-SCHED-001: no CA-7/OPC/Control-M export in input/; order not proven"
     },
     {
       "jobName": "READCARD",
@@ -21,7 +23,9 @@
       "successors": [
         "INTCALC"
       ],
-      "scheduleFrequency": "Daily"
+      "scheduleFrequency": "Daily",
+      "provenance": "FRAMEWORK_DEFAULT",
+      "gap": "GAP-SCHED-001: no CA-7/OPC/Control-M export in input/; order not proven"
     },
     {
       "jobName": "INTCALC",
@@ -29,7 +33,12 @@
         "READCARD"
       ],
       "successors": [],
-      "scheduleFrequency": "Daily"
+      "scheduleFrequency": "Daily",
+      "provenance": "FRAMEWORK_DEFAULT",
+      "gap": "GAP-SCHED-001: no CA-7/OPC/Control-M export in input/; order not proven"
     }
+  ],
+  "gaps": [
+    "GAP-SCHED-001"
   ]
 }
