@@ -1,0 +1,28 @@
+{
+  "gates": {
+    "0b": {
+      "status": "CONDITIONAL",
+      "by": "bharat.shukla1",
+      "at": "2026-12-07T03:18:32",
+      "report": "Artefacts/Review/Scope-Gate-Report.md",
+      "sha256": "dbf99c0274ada0ad8909f833646e7c6550c72fa40cf27124a3efe3998fabd18c",
+      "waivers": [
+        "S-002"
+      ]
+    },
+    "1": {
+      "status": "CONDITIONAL",
+      "by": "bharat.shukla1",
+      "at": "2026-12-07T03:18:32",
+      "report": "Artefacts/Review/Discovery-Review-Gate-Report.md",
+      "sha256": "487a7d13b6155c39d8222621ae4f030f6483bad705e90a70eabdd2a481b1e10e",
+      "waivers": [
+        "G1-003",
+        "G1-004",
+        "GAP-CBACT01C-DEBIT-DEFAULT",
+        "GAP-EXPECTED-OUTPUTS",
+        "GAP-COCDATFT"
+      ]
+    }
+  }
+}

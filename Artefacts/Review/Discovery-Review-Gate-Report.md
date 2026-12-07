@@ -1,7 +1,7 @@
 # Discovery Review Gate Report (GATE 1)
 Run: 2026-12-07, skill `batch-modernization-skills:discovery-review-gate`, against existing `Artefacts/Discovery/**` (commit c54cf66).
 
-Gate Status: CONDITIONAL (after loop-back 1: G1-001 CBACT04C fixed, CBACT01C/02C BRE still lack line ids; G1-002 fixed; G1-003 marked GAP, needs user scheduler export or waiver)
+Gate Status: CONDITIONAL (loop-back 2: G1-001 fixed for all 3 programs, G1-002 fixed; G1-003 scheduler and G1-004 fee stub waived by user; added GAP-CBACT01C-DEBIT-DEFAULT 2525.00 and GAP-EXPECTED-OUTPUTS, waived)
 
 | ID | Severity | Evidence | Required action | Owning skill |
 | :- | :- | :- | :- | :- |
