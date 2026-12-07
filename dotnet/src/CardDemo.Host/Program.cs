@@ -51,6 +51,7 @@ public static class Program
     private static int Reconcile(string expectedDir, string outDir, string reportPath)
     {
         var results = Reconciler.Targets.Select(t => Reconciler.Compare(t, Path.Combine(expectedDir, t.Dataset), Path.Combine(outDir, t.Dataset))).ToList();
+        Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(reportPath))!);
         File.WriteAllText(reportPath, Reconciler.Report(results));
         Console.Write(File.ReadAllText(reportPath));
         return results.Any(r => r.Status == "FAIL") ? 4 : results.Any(r => r.Status == "BLOCKED") ? 2 : 0;
